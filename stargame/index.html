@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Star Dash</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-header" aria-label="게임 정보">
+        <div>
+          <p class="eyebrow">Mini arcade game</p>
+          <h1>Star Dash</h1>
+          <p class="summary">방향키 또는 WASD로 움직여 별을 모으고 빨간 운석을 피하세요.</p>
+        </div>
+        <div class="header-actions">
+          <a class="secondary-button" href="../">Home</a>
+          <a class="secondary-button" href="../questnote/">QuestNote</a>
+          <a class="secondary-button" href="../dropgame/">Drop Game</a>
+          <button id="startButton" class="primary-button">시작</button>
+        </div>
+      </section>
+
+      <section class="hud" aria-label="현재 점수">
+        <article>
+          <span>점수</span>
+          <strong id="scoreLabel">0</strong>
+        </article>
+        <article>
+          <span>남은 시간</span>
+          <strong id="timeLabel">45</strong>
+        </article>
+        <article>
+          <span>최고 점수</span>
+          <strong id="bestLabel">0</strong>
+        </article>
+        <article>
+          <span>상태</span>
+          <strong id="statusLabel">대기</strong>
+        </article>
+      </section>
+
+      <section class="stage-wrap">
+        <canvas id="gameCanvas" width="960" height="540" aria-label="Star Dash game canvas"></canvas>
+        <div id="overlay" class="overlay">
+          <h2>별을 최대한 많이 모으세요</h2>
+          <p>초록색 플레이어를 움직이고, 별은 +10점, 운석은 -1 목숨입니다.</p>
+          <p class="keys">WASD / 방향키 / 모바일 드래그</p>
+        </div>
+      </section>
+
+      <section class="footer-panel">
+        <div>
+          <strong>목표</strong>
+          <p>45초 동안 별을 모으세요. 운석에 세 번 맞으면 게임이 끝납니다.</p>
+        </div>
+        <div class="lives" aria-label="남은 목숨">
+          <span id="lifeOne"></span>
+          <span id="lifeTwo"></span>
+          <span id="lifeThree"></span>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

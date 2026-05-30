@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>QuestNote</title>
+    <link rel="stylesheet" href="questnote.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">QN</div>
+          <div>
+            <h1>QuestNote</h1>
+            <p>공부와 프로젝트를 작은 퀘스트로</p>
+          </div>
+        </div>
+
+        <section class="level-panel" aria-label="레벨 정보">
+          <div class="level-top">
+            <span id="levelLabel">Lv. 1</span>
+            <strong id="titleLabel">First Stepper</strong>
+          </div>
+          <div class="xp-bar" aria-hidden="true">
+            <div id="xpFill"></div>
+          </div>
+          <p id="xpLabel">0 / 120 XP</p>
+        </section>
+
+        <nav class="goal-list" aria-label="목표 목록">
+          <div class="section-head">
+            <h2>목표</h2>
+            <button id="newGoalButton" class="icon-button" title="새 목표">+</button>
+          </div>
+          <div id="goals"></div>
+        </nav>
+
+        <a class="game-link" href="../">Home</a>
+        <a class="game-link" href="../stargame/">Star Dash로 가기</a>
+        <a class="game-link" href="../dropgame/">Drop Game으로 가기</a>
+      </aside>
+
+      <main class="workspace">
+        <header class="hero">
+          <div>
+            <p class="eyebrow">Personal growth board</p>
+            <h2 id="activeGoalTitle">목표를 선택하거나 만들어보세요</h2>
+            <p id="activeGoalDescription">막연한 계획을 오늘 끝낼 수 있는 실행 단위로 나눕니다.</p>
+          </div>
+          <button id="openGoalModal" class="primary-button">목표 만들기</button>
+        </header>
+
+        <section class="stats-grid" aria-label="진행 통계">
+          <article>
+            <span>완료 퀘스트</span>
+            <strong id="completedCount">0</strong>
+          </article>
+          <article>
+            <span>진행 중</span>
+            <strong id="doingCount">0</strong>
+          </article>
+          <article>
+            <span>오늘 얻은 XP</span>
+            <strong id="todayXp">0</strong>
+          </article>
+          <article>
+            <span>완료율</span>
+            <strong id="completionRate">0%</strong>
+          </article>
+        </section>
+
+        <section class="board" aria-label="퀘스트 보드">
+          <div class="board-column" data-status="todo">
+            <div class="column-head">
+              <h3>할 일</h3>
+              <button class="small-button" id="addQuestButton">퀘스트 추가</button>
+            </div>
+            <div class="quest-list" id="todoList"></div>
+          </div>
+
+          <div class="board-column" data-status="doing">
+            <div class="column-head">
+              <h3>진행 중</h3>
+            </div>
+            <div class="quest-list" id="doingList"></div>
+          </div>
+
+          <div class="board-column" data-status="done">
+            <div class="column-head">
+              <h3>완료</h3>
+            </div>
+            <div class="quest-list" id="doneList"></div>
+          </div>
+        </section>
+
+        <section class="reflection-panel">
+          <div class="section-head">
+            <h2>성장 로그</h2>
+            <span id="reflectionCount">0 notes</span>
+          </div>
+          <div id="reflections" class="reflection-list"></div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="goalModal">
+      <form method="dialog" class="modal-card" id="goalForm">
+        <div class="modal-head">
+          <h2>목표 만들기</h2>
+          <button type="button" class="icon-button" data-close="goalModal" title="닫기">x</button>
+        </div>
+        <label>
+          목표 이름
+          <input id="goalTitleInput" required maxlength="48" placeholder="예: React 포트폴리오 만들기" />
+        </label>
+        <label>
+          설명
+          <textarea id="goalDescriptionInput" rows="3" maxlength="140" placeholder="무엇을 이루고 싶은지 짧게 적어보세요"></textarea>
+        </label>
+        <label>
+          자동 퀘스트 템플릿
+          <select id="templateInput">
+            <option value="project">사이드 프로젝트</option>
+            <option value="study">공부/자격증</option>
+            <option value="writing">글쓰기/콘텐츠</option>
+          </select>
+        </label>
+        <menu>
+          <button type="button" data-close="goalModal" class="ghost-button">취소</button>
+          <button class="primary-button">생성</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="questModal">
+      <form method="dialog" class="modal-card" id="questForm">
+        <div class="modal-head">
+          <h2>퀘스트 추가</h2>
+          <button type="button" class="icon-button" data-close="questModal" title="닫기">x</button>
+        </div>
+        <label>
+          퀘스트
+          <input id="questTitleInput" required maxlength="64" placeholder="예: 메인 화면 와이어프레임 만들기" />
+        </label>
+        <div class="field-row">
+          <label>
+            난이도
+            <select id="difficultyInput">
+              <option value="1">쉬움</option>
+              <option value="2">보통</option>
+              <option value="3">어려움</option>
+            </select>
+          </label>
+          <label>
+            예상 시간
+            <select id="timeInput">
+              <option value="20">20분</option>
+              <option value="40">40분</option>
+              <option value="60">1시간</option>
+              <option value="90">1시간 30분</option>
+            </select>
+          </label>
+        </div>
+        <menu>
+          <button type="button" data-close="questModal" class="ghost-button">취소</button>
+          <button class="primary-button">추가</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="reflectionModal">
+      <form method="dialog" class="modal-card" id="reflectionForm">
+        <div class="modal-head">
+          <h2>완료 회고</h2>
+          <button type="button" class="icon-button" data-close="reflectionModal" title="건너뛰기">x</button>
+        </div>
+        <p id="reflectionQuestTitle" class="modal-copy"></p>
+        <label>
+          배운 점
+          <textarea id="learnedInput" rows="3" maxlength="220" placeholder="오늘 새롭게 알게 된 점"></textarea>
+        </label>
+        <label>
+          다음 액션
+          <input id="nextActionInput" maxlength="100" placeholder="다음에 이어서 할 일" />
+        </label>
+        <menu>
+          <button type="button" data-close="reflectionModal" class="ghost-button">건너뛰기</button>
+          <button class="primary-button">저장</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="questnote.js"></script>
+  </body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mini Project Portfolio</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0f1117;
+        --panel: #1a1f2b;
+        --line: #343d52;
+        --text: #f7f8fb;
+        --muted: #aeb7c8;
+        --mint: #7cf7c4;
+        --blue: #65c7ff;
+        --gold: #ffd36a;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(circle at 20% 0%, rgba(101, 199, 255, 0.18), transparent 32%),
+          radial-gradient(circle at 90% 80%, rgba(124, 247, 196, 0.14), transparent 30%),
+          var(--bg);
+        color: var(--text);
+        font-family:
+          Inter, Pretendard, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      main {
+        width: min(1080px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 42px 0;
+        display: grid;
+        gap: 20px;
+      }
+
+      header {
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 28px;
+      }
+
+      .eyebrow {
+        color: var(--mint);
+        font-size: 12px;
+        font-weight: 900;
+        letter-spacing: 0;
+        text-transform: uppercase;
+        margin: 0 0 10px;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(44px, 8vw, 88px);
+        line-height: 0.92;
+      }
+
+      .summary {
+        margin: 16px 0 0;
+        color: var(--muted);
+        max-width: 720px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      article {
+        min-height: 280px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: rgba(26, 31, 43, 0.9);
+        padding: 20px;
+        display: grid;
+        align-content: space-between;
+        box-shadow: 0 22px 70px rgba(0, 0, 0, 0.24);
+      }
+
+      h2 {
+        margin: 0;
+        font-size: 28px;
+      }
+
+      article p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .tag {
+        display: inline-flex;
+        width: fit-content;
+        border-radius: 999px;
+        padding: 6px 10px;
+        background: #121722;
+        color: var(--gold);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .open {
+        display: inline-grid;
+        place-items: center;
+        min-height: 44px;
+        border-radius: 8px;
+        background: var(--mint);
+        color: #07130f;
+        font-weight: 900;
+      }
+
+      @media (max-width: 860px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Personal mini projects</p>
+        <h1>Mini Project Portfolio</h1>
+        <p class="summary">공부 관리 앱과 두 개의 미니 게임을 하나의 정적 포트폴리오 사이트로 묶었습니다.</p>
+      </header>
+
+      <section class="grid" aria-label="프로젝트 목록">
+        <article>
+          <div>
+            <span class="tag">Productivity</span>
+            <h2>QuestNote</h2>
+            <p>목표를 작은 퀘스트로 나누고, 진행 상태와 회고를 관리하는 개인 성장 보드입니다.</p>
+          </div>
+          <a class="open" href="./questnote/">열기</a>
+        </article>
+
+        <article>
+          <div>
+            <span class="tag">Arcade</span>
+            <h2>Star Dash</h2>
+            <p>방향키나 드래그로 움직이며 별을 모으고 운석을 피하는 캔버스 게임입니다.</p>
+          </div>
+          <a class="open" href="./stargame/">열기</a>
+        </article>
+
+        <article>
+          <div>
+            <span class="tag">Mobile Ready</span>
+            <h2>Drop Game</h2>
+            <p>모바일 터치와 버튼 조작을 지원하는 보석 받기 미니 게임입니다.</p>
+          </div>
+          <a class="open" href="./dropgame/">열기</a>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

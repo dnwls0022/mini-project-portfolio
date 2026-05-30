@@ -1,0 +1,225 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --panel: #151c2f;
+  --panel-strong: #1d2740;
+  --line: #33415f;
+  --text: #f7fbff;
+  --muted: #aeb9d0;
+  --green: #5ee18a;
+  --yellow: #ffd166;
+  --red: #ff5d73;
+  --blue: #65c7ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(101, 199, 255, 0.18), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(255, 209, 102, 0.12), transparent 28%),
+    var(--bg);
+  color: var(--text);
+  font-family:
+    Inter, Pretendard, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p,
+h1,
+h2 {
+  margin: 0;
+}
+
+.game-shell {
+  width: min(1180px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 28px 0;
+  display: grid;
+  gap: 16px;
+}
+
+.game-header,
+.hud article,
+.stage-wrap,
+.footer-panel {
+  border: 1px solid var(--line);
+  background: rgba(21, 28, 47, 0.88);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.26);
+}
+
+.game-header {
+  min-height: 128px;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.eyebrow {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  margin-bottom: 8px;
+}
+
+h1 {
+  font-size: clamp(42px, 7vw, 84px);
+  line-height: 0.9;
+}
+
+.summary,
+.footer-panel p,
+.overlay p,
+.hud span {
+  color: var(--muted);
+}
+
+.summary {
+  margin-top: 12px;
+}
+
+.primary-button {
+  min-width: 120px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--green);
+  color: #07130c;
+  font-weight: 900;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.secondary-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 120px;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel-strong);
+  color: var(--text);
+  font-weight: 900;
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.hud article {
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.hud strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 30px;
+}
+
+.stage-wrap {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 320px;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #080c18;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  gap: 10px;
+  text-align: center;
+  padding: 24px;
+  background: rgba(8, 12, 24, 0.68);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h2 {
+  font-size: clamp(26px, 5vw, 52px);
+}
+
+.keys {
+  color: var(--yellow);
+  font-weight: 900;
+}
+
+.footer-panel {
+  border-radius: 8px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lives {
+  display: flex;
+  gap: 8px;
+}
+
+.lives span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 22px rgba(255, 93, 115, 0.45);
+}
+
+.lives span.lost {
+  background: #3a445d;
+  box-shadow: none;
+}
+
+@media (max-width: 760px) {
+  .game-header,
+  .footer-panel {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

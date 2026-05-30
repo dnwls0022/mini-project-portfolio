@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Drop Game</title>
+    <link rel="stylesheet" href="dropgame.css" />
+  </head>
+  <body>
+    <main class="drop-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Reaction mini game</p>
+          <h1>Drop Game</h1>
+          <p>바구니를 움직여 떨어지는 보석을 받고, 폭탄은 피하세요.</p>
+        </div>
+        <div class="actions">
+          <a href="../" class="ghost-button">Home</a>
+          <a href="../stargame/" class="ghost-button">Star Dash</a>
+          <a href="../questnote/" class="ghost-button">QuestNote</a>
+          <button id="startButton" class="primary-button">시작</button>
+        </div>
+      </section>
+
+      <section class="stats">
+        <article>
+          <span>점수</span>
+          <strong id="scoreLabel">0</strong>
+        </article>
+        <article>
+          <span>목숨</span>
+          <strong id="lifeLabel">3</strong>
+        </article>
+        <article>
+          <span>최고</span>
+          <strong id="bestLabel">0</strong>
+        </article>
+      </section>
+
+      <section class="arena-wrap">
+        <canvas id="dropCanvas" width="900" height="560" aria-label="Drop Game canvas"></canvas>
+        <div id="overlay" class="overlay">
+          <h2>보석을 받고 폭탄을 피하세요</h2>
+          <p>손가락으로 화면을 드래그하거나 아래 버튼을 누르세요.</p>
+        </div>
+      </section>
+
+      <section class="mobile-controls" aria-label="모바일 조작">
+        <button id="leftButton" type="button" aria-label="왼쪽으로 이동">◀</button>
+        <button id="rightButton" type="button" aria-label="오른쪽으로 이동">▶</button>
+      </section>
+    </main>
+
+    <script src="dropgame.js"></script>
+  </body>
+</html>
